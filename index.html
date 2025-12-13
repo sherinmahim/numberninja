@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Number Ninja – Level 2</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f4f4f9;
+        }
+        h2 {
+            color: #333;
+        }
+        .problem {
+            margin-bottom: 18px;
+        }
+        input {
+            padding: 6px;
+            font-size: 16px;
+            width: 80px;
+            text-transform: uppercase;
+        }
+        button {
+            margin-top: 14px;
+            padding: 10px 14px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .result {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .correctAns {
+            color: green;
+            display: none;
+            margin-left: 8px;
+        }
+        .wrongAns {
+            color: red;
+        }
+        #finalPhrase {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff3c4;
+            border-left: 6px solid #ffb300;
+        }
+    </style>
+</head>
+<body>
+
+<h2>🔢 Number Ninja – Level 2</h2>
+<p>Solve each expression → convert number to alphabet (1=A, 2=B, …)</p>
+
+<!-- Problems -->
+<div class="problem">
+  (i) 12 mod 5  
+  <input id="a1" type="text" maxlength="1">
+  <span id="s1" class="correctAns">✓ B</span>
+</div>
+
+<div class="problem">
+  (ii) (28 ÷ 7) × 3 − 6
+  <input id="a2" type="text" maxlength="1">
+  <span id="s2" class="correctAns">✓ F</span>
+</div>
+
+<div class="problem">
+  (iii) (40 − 4²) ÷ 2  
+  <input id="a3" type="text" maxlength="1">
+  <span id="s3" class="correctAns">✓ L</span>
+</div>
+
+<div class="problem">
+  (iv) (2⁴ + 2) ÷ 6  
+  <input id="a4" type="text" maxlength="1">
+  <span id="s4" class="correctAns">✓ C</span>
+</div>
+
+<div class="problem">
+  (v) (7 × 5) − (8 + 12)  
+  <input id="a5" type="text" maxlength="1">
+  <span id="s5" class="correctAns">✓ O</span>
+</div>
+
+<div class="problem">
+  (vi) (2³ × 2) − 5  
+  <input id="a6" type="text" maxlength="1">
+  <span id="s6" class="correctAns">✓ K</span>
+</div>
+
+<button onclick="checkLevel()">Check Answers</button>
+
+<p id="msg" class="result"></p>
+
+<div id="finalPhrase">
+  <h3>🎉 Hidden Phrase Unlocked!</h3>
+  <h2 id="phrase">A person from Italy lives here</h2>
+</div>
+
+<script>
+const answers = ["B","F","L","C","O","K"]; // correct letters
+
+function checkLevel(){
+    let allCorrect = true;
+    document.getElementById("msg").textContent = "";
+
+    for(let i=1; i<=6; i++){  // loop for 6 problems
+        let user = document.getElementById("a"+i).value.trim().toUpperCase();
+        let correct = answers[i-1];
+
+        let tick = document.getElementById("s"+i);
+
+        if(user === correct){
+            tick.style.display = "inline";
+        } else {
+            tick.style.display = "none";
+            allCorrect = false;
+        }
+    }
+
+    if(allCorrect){
+        document.getElementById("msg").innerHTML = "<span style='color:green;'>All correct! Well done!</span>";
+        document.getElementById("finalPhrase").style.display = "block";
+    } else {
+        document.getElementById("msg").innerHTML = "<span class='wrongAns'>Some answers are incorrect. Try again!</span>";
+        document.getElementById("finalPhrase").style.display = "none";
+    }
+}
+</script>
+
+</body>
+</html>
